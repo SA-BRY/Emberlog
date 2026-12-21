@@ -1,6 +1,5 @@
 from emberlog import configure
 
-
 logger = configure(
     level="INFO",
     renderer="plain",

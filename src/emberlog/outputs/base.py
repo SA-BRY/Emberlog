@@ -4,5 +4,4 @@ from rich.text import Text
 
 
 class Output(Protocol):
-    def write(self, content: Text) -> None:
-        ...
+    def write(self, content: Text) -> None: ...

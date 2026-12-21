@@ -11,10 +11,7 @@ def test_configure_returns_logger():
 
     try:
         assert logger.level == 10
-        assert any(
-            isinstance(handler, EmberlogHandler)
-            for handler in logger.handlers
-        )
+        assert any(isinstance(handler, EmberlogHandler) for handler in logger.handlers)
     finally:
         for handler in logger.handlers[:]:
             if isinstance(handler, EmberlogHandler):

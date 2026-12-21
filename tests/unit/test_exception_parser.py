@@ -8,13 +8,13 @@ def test_parser_returns_none_without_exception():
 
 
 def test_parser_formats_exception():
+    exc_info = None
     try:
-        10 / 0
+        _ = 10 / 0
     except ZeroDivisionError:
         exc_info = sys.exc_info()
 
     result = ExceptionParser().parse(exc_info)
-
     assert result is not None
     assert "ZeroDivisionError" in result
     assert "division by zero" in result

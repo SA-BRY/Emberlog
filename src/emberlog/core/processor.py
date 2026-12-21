@@ -1,5 +1,5 @@
-from datetime import datetime, timezone
 import logging
+from datetime import datetime, timezone
 
 from emberlog.core.event import LogEvent
 from emberlog.exceptions.parser import ExceptionParser
@@ -10,9 +10,7 @@ class Processor:
         self.exception_parser = ExceptionParser()
 
     def process(self, record: logging.LogRecord) -> LogEvent:
-        exception = self.exception_parser.parse(
-            record.exc_info
-        )
+        exception = self.exception_parser.parse(record.exc_info)
 
         return LogEvent(
             level=record.levelname,

@@ -18,14 +18,10 @@ class EmberlogConfig:
         }
 
         if self.level not in valid_levels:
-            raise ValueError(
-                f"Invalid logging level: {self.level}"
-            )
+            raise ValueError(f"Invalid logging level: {self.level}")
 
         if self.renderer not in {"rich", "plain"}:
-            raise ValueError(
-                f"Invalid renderer: {self.renderer}"
-            )
+            raise ValueError(f"Invalid renderer: {self.renderer}")
 
         if self.theme != "default" and not self.theme:
             raise ValueError("Theme name cannot be empty")

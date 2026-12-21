@@ -10,7 +10,6 @@ from emberlog.renderers.plain_renderer import PlainRenderer
 from emberlog.renderers.rich_renderer import RichRenderer
 from emberlog.themes.manager import ThemeManager
 
-
 __version__ = "0.1.0"
 
 
@@ -47,11 +46,7 @@ def configure(
         level=logging.NOTSET,
     )
 
-    logger = (
-        logging.getLogger(logger_name)
-        if logger_name
-        else logging.getLogger()
-    )
+    logger = logging.getLogger(logger_name) if logger_name else logging.getLogger()
 
     logger.setLevel(getattr(logging, config.level))
 

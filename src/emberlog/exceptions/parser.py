@@ -9,11 +9,10 @@ class ExceptionParser:
             type[BaseException],
             BaseException,
             TracebackType | None,
-        ] | None,
+        ]
+        | None,
     ) -> str | None:
         if exc_info is None:
             return None
 
-        return "".join(
-            traceback.format_exception(*exc_info)
-        )
+        return "".join(traceback.format_exception(*exc_info))

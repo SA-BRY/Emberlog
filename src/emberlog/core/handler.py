@@ -27,5 +27,5 @@ class EmberlogHandler(logging.Handler):
             for output in self.outputs:
                 output.write(content)
 
-        except Exception:
+        except Exception:  # noqa: BLE001
             self.handleError(record)
