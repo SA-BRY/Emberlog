@@ -286,14 +286,13 @@ class ExceptionParser:
             type[BaseException],
             BaseException,
             TracebackType | None,
-        ] | None,
+        ]
+        | None,
     ) -> str | None:
         if exc_info is None:
             return None
 
-        return "".join(
-            traceback.format_exception(*exc_info)
-        )
+        return "".join(traceback.format_exception(*exc_info))
 ```
 
 ## 4.4 كيف يعمل؟
@@ -331,9 +330,7 @@ class Processor:
         self.exception_parser = ExceptionParser()
 
     def process(self, record: logging.LogRecord) -> LogEvent:
-        exception = self.exception_parser.parse(
-            record.exc_info
-        )
+        exception = self.exception_parser.parse(record.exc_info)
 
         return LogEvent(
             level=record.levelname,
@@ -508,8 +505,7 @@ from rich.text import Text
 
 
 class Output(Protocol):
-    def write(self, content: Text) -> None:
-        ...
+    def write(self, content: Text) -> None: ...
 ```
 
 أي كلاس يوفر دالة `write()` بالتوقيع المطلوب يمكن استخدامه كـ Output.
@@ -741,14 +737,10 @@ class EmberlogConfig:
         }
 
         if self.level not in valid_levels:
-            raise ValueError(
-                f"Invalid logging level: {self.level}"
-            )
+            raise ValueError(f"Invalid logging level: {self.level}")
 
         if self.renderer not in {"rich", "plain"}:
-            raise ValueError(
-                f"Invalid renderer: {self.renderer}"
-            )
+            raise ValueError(f"Invalid renderer: {self.renderer}")
 
         if self.theme != "default" and not self.theme:
             raise ValueError("Theme name cannot be empty")
@@ -829,11 +821,7 @@ def configure(
         level=logging.NOTSET,
     )
 
-    logger = (
-        logging.getLogger(logger_name)
-        if logger_name
-        else logging.getLogger()
-    )
+    logger = logging.getLogger(logger_name) if logger_name else logging.getLogger()
 
     logger.setLevel(getattr(logging, config.level))
 
@@ -1143,10 +1131,7 @@ def test_configure_returns_logger():
 
     try:
         assert logger.level == 10
-        assert any(
-            isinstance(handler, EmberlogHandler)
-            for handler in logger.handlers
-        )
+        assert any(isinstance(handler, EmberlogHandler) for handler in logger.handlers)
     finally:
         for handler in logger.handlers[:]:
             if isinstance(handler, EmberlogHandler):
