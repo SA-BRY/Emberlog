@@ -1,10 +1,26 @@
 from emberlog import configure
 
+
 logger = configure(
-    level="INFO",
-    renderer="plain",
-    file="logs/plain.log",
-    logger_name="plain_example",
+    level="DEBUG",
+    renderer="rich",
+    theme="default",
+    file="logs/app.log",
+    logger_name="cli_example",
 )
 
-logger.info("Plain output is active")
+
+def main():
+    logger.debug("Starting application")
+    logger.info("Application is running")
+    logger.warning("This is a warning")
+    logger.error("Something went wrong")
+
+    try:
+        result = 10 / 0
+    except ZeroDivisionError:
+        logger.exception("Calculation failed")
+
+
+if __name__ == "__main__":
+    main()
