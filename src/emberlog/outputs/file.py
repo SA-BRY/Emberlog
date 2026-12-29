@@ -1,9 +1,10 @@
 from pathlib import Path
 
-from rich.text import Text
+from emberlog.core.event import LogEvent
 
 
 class FileOutput:
+
     def __init__(self, filepath: str):
         self.filepath = Path(filepath)
         self.filepath.parent.mkdir(
@@ -11,9 +12,20 @@ class FileOutput:
             exist_ok=True,
         )
 
-    def write(self, content: Text) -> None:
-        with self.filepath.open(
-            "a",
-            encoding="utf-8",
-        ) as file:
-            file.write(content.plain + "\n")
+    def write(self, event: LogEvent) -> None:
+
+        timestamp = event.timestamp.astimezone().strftime(
+            "%Y-%m-%d %H:%M:%S"
+        )
+
+        message = (
+            f"[{timestamp}] "
+            f"[{event.level}] "
+            f"{event.message}"
+        )
+
+        if event.exception:
+            message += f"\n{event.exception}"
+
+        with self.filepath.open("a", encoding="utf-8") as file:
+            file.write(message + "\n")

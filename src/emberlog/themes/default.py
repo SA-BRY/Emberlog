@@ -1,8 +1,8 @@
 DEFAULT_THEME = {
-    "DEBUG": "dim cyan",
-    "INFO": "bold green",
-    "WARNING": "bold yellow",
-    "ERROR": "bold red",
-    "CRITICAL": "bold white on red",
+    "DEBUG": "cyan",
+    "INFO": "green",
+    "WARNING": "yellow",
+    "ERROR": "red",
+    "CRITICAL": "bright_red",
     "DEFAULT": "white",
 }

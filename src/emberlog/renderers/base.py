@@ -1,11 +1,11 @@
 from abc import ABC, abstractmethod
 
-from rich.text import Text
+from rich.console import RenderableType
 
 from emberlog.core.event import LogEvent
 
 
 class BaseRenderer(ABC):
     @abstractmethod
-    def render(self, event: LogEvent) -> Text:
+    def render(self, event: LogEvent) -> RenderableType:
         raise NotImplementedError

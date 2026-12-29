@@ -1,6 +1,6 @@
 import logging
 from collections.abc import Sequence
-
+from emberlog.outputs.file import FileOutput
 from emberlog.core.processor import Processor
 from emberlog.outputs.base import Output
 from emberlog.renderers.base import BaseRenderer
@@ -25,7 +25,10 @@ class EmberlogHandler(logging.Handler):
             content = self.renderer.render(event)
 
             for output in self.outputs:
-                output.write(content)
+                if isinstance(output, FileOutput):
+                     output.write(event)
+                else:
+                     output.write(content)
 
         except Exception:  # noqa: BLE001
             self.handleError(record)
